@@ -64,6 +64,4 @@ Average turnaround time: **11.25**. Average waiting time: **5.75**.
 
 ## Author
 
-- Name: [Your Name]
-- Roll No: [Roll No]
-- Instructor: [Instructor Name]
+- Name: Umar ahmed
