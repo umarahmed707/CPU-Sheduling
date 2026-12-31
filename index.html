@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduling Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Icons: Lucide (ISC licence), inlined so the app works offline -->
+<svg hidden>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+</svg>
+
+<header>
+  <a class="brand" href="#"><svg class="icon"><use href="#i-cpu"/></svg>CPU Scheduling Simulator</a>
+  <nav><a href="#setup">Setup</a><a href="#output">Results</a></nav>
+</header>
+
+<main>
+  <section id="setup" class="card">
+    <h1>Processes</h1>
+    <p class="hint">A lower priority number means higher priority.</p>
+    <div class="scroll"><table class="inputs">
+      <thead><tr><th>ID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <button id="add" class="secondary"><svg class="icon"><use href="#i-plus"/></svg>Add process</button>
+    <div class="controls">
+      <label>Algorithm
+        <select id="algo">
+          <option>FCFS</option><option>SJF</option><option>SRTF</option><option>Priority</option><option>Round Robin</option>
+        </select>
+      </label>
+      <label>Time quantum<input id="quantum" type="number" min="1" value="2"></label>
+    </div>
+    <button id="run"><svg class="icon"><use href="#i-play"/></svg>Run simulation</button>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <div id="output" hidden>
+    <dl id="stats"></dl>
+    <section class="card">
+      <div class="head"><h2 id="name"></h2><button id="animate" class="secondary"><svg class="icon"><use href="#i-play"/></svg>Animate</button></div>
+      <div class="scroll"><div id="gantt"></div></div>
+    </section>
+    <section class="card">
+      <h2>Process results</h2>
+      <div class="scroll"><table id="results"></table></div>
+    </section>
+    <section class="card">
+      <h2>Algorithm comparison</h2>
+      <p class="hint">Highlighted values are the lowest in each column.</p>
+      <div class="scroll"><table id="compare"></table></div>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
